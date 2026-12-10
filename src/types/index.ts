@@ -39,12 +39,29 @@ export interface Transaction {
   id: string;
   userId: string;
   amount: number;
-  type: "income" | "expense";
+  type:
+    | "income"
+    | "expense"
+    | "saving"
+    | "saving_withdrawal"
+    | "investment";
   category: string;
   description: string;
   date: Date;
   created_at: Date;
   updated_at: Date;
+}
+
+export interface MoneyLoan {
+  id: string;
+  user_id: string;
+  direction: "lent" | "borrowed";
+  person: string;
+  principal: number;
+  amount_paid: number;
+  date: string;
+  due_date: string | null;
+  notes: string | null;
 }
 
 export interface Budget {
@@ -215,7 +232,13 @@ export interface CardProps {
 // Constants
 // ============================================
 
-export const TRANSACTION_TYPES = ["income", "expense"] as const;
+export const TRANSACTION_TYPES = [
+  "income",
+  "expense",
+  "saving",
+  "saving_withdrawal",
+  "investment",
+] as const;
 export const BUDGET_PERIODS = ["daily", "weekly", "monthly", "yearly"] as const;
 export const REPORT_TYPES = [
   "spending",

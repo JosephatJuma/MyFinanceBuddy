@@ -204,6 +204,9 @@ const TransactionsListScreen: React.FC<Props> = ({ navigation }) => {
       all: "All Types",
       income: "Income",
       expense: "Expenses",
+      saving: "Savings",
+      saving_withdrawal: "Savings withdrawals",
+      investment: "Investments",
     };
     return labels[type] || "All Types";
   };
@@ -297,6 +300,32 @@ const TransactionsListScreen: React.FC<Props> = ({ navigation }) => {
               title="Expenses"
               leadingIcon={typeFilter === "expense" ? "check" : undefined}
             />
+            <Menu.Item
+              onPress={() => {
+                setTypeFilter("saving");
+                setTypeMenuVisible(false);
+              }}
+              title="Savings"
+              leadingIcon={typeFilter === "saving" ? "check" : undefined}
+            />
+            <Menu.Item
+              onPress={() => {
+                setTypeFilter("saving_withdrawal");
+                setTypeMenuVisible(false);
+              }}
+              title="Savings withdrawals"
+              leadingIcon={
+                typeFilter === "saving_withdrawal" ? "check" : undefined
+              }
+            />
+            <Menu.Item
+              onPress={() => {
+                setTypeFilter("investment");
+                setTypeMenuVisible(false);
+              }}
+              title="Investments"
+              leadingIcon={typeFilter === "investment" ? "check" : undefined}
+            />
           </Menu>
 
           <Menu
@@ -372,6 +401,14 @@ const TransactionsListScreen: React.FC<Props> = ({ navigation }) => {
             />
           </Menu>
         </View>
+        <Button
+          mode="contained-tonal"
+          icon="hand-coin"
+          onPress={() => navigation.navigate("MoneyLoans")}
+          style={styles.loansButton}
+        >
+          Lent & borrowed
+        </Button>
       </View>
     </>
   );
@@ -500,6 +537,10 @@ const styles = StyleSheet.create({
   },
   filtersContainer: {
     marginBottom: 16,
+  },
+  loansButton: {
+    alignSelf: "flex-start",
+    marginTop: 12,
   },
   searchbar: {
     marginBottom: 12,

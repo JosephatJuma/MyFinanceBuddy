@@ -15,7 +15,23 @@ export type ExpenseCategory =
   | "Gifts & Donations"
   | "Tithe & Offerings"
   | "Internet & Airtime"
-  | "Miscellaneous";
+  | "Miscellaneous"
+  | "Fitness & Sports"
+  | "Groceries"
+  | "Dining Out"
+  | "Fuel"
+  | "Parking & Tolls"
+  | "Public Transport"
+  | "Vehicle Maintenance"
+  | "Home Maintenance"
+  | "Household Supplies"
+  | "Insurance"
+  | "Taxes & Fees"
+  | "Childcare"
+  | "Pet Care"
+  | "Pharmacy"
+  | "Bank Fees"
+  | "Office Supplies";
 
 export interface Expense {
   id: string;
@@ -50,13 +66,29 @@ export const CATEGORY_COLORS: Record<ExpenseCategory, string> = {
   "Travel & Outings": "#06D6A0", // Green – adventure & freedom
   "Gifts & Donations": "#FFB703", // Warm gold – generosity
   "Tithe & Offerings": "#FFD166", // Soft yellow – faith & giving
+  "Fitness & Sports": "#2A9D8F",
+  Groceries: "#F4A261",
+  "Dining Out": "#E76F51",
+  Fuel: "#457B9D",
+  "Parking & Tolls": "#8D99AE",
+  "Public Transport": "#2A9D8F",
+  "Vehicle Maintenance": "#5E60CE",
+  "Home Maintenance": "#E76F51",
+  "Household Supplies": "#06D6A0",
+  Insurance: "#6A4C93",
+  "Taxes & Fees": "#E63946",
+  Childcare: "#FFB703",
+  "Pet Care": "#48CAE4",
+  Pharmacy: "#2EC4B6",
+  "Bank Fees": "#8D99AE",
+  "Office Supplies": "#457B9D",
 };
 
 export const CATEGORY_ICONS: Record<ExpenseCategory, string> = {
   Food: "🍔",
   Transport: "🚗",
   Entertainment: "🎬",
-  "School Fees": "🎬",
+  "School Fees": "🎓",
   "Bills & Utilities": "📄",
   Miscellaneous: "📦",
   "Travel & Outings": "✈️",
@@ -70,6 +102,22 @@ export const CATEGORY_ICONS: Record<ExpenseCategory, string> = {
   Subscriptions: "💳",
   "Gifts & Donations": "🎁",
   "Tithe & Offerings": "🙏",
+  "Fitness & Sports": "🏃",
+  Groceries: "🛒",
+  "Dining Out": "🍽️",
+  Fuel: "⛽",
+  "Parking & Tolls": "🅿️",
+  "Public Transport": "🚌",
+  "Vehicle Maintenance": "🔧",
+  "Home Maintenance": "🛠️",
+  "Household Supplies": "🧹",
+  Insurance: "🛡️",
+  "Taxes & Fees": "🧾",
+  Childcare: "🧸",
+  "Pet Care": "🐾",
+  Pharmacy: "💊",
+  "Bank Fees": "🏦",
+  "Office Supplies": "📎",
 };
 
 export const EXPENSE_CATEGORIES = [
@@ -90,6 +138,22 @@ export const EXPENSE_CATEGORIES = [
   "Gifts & Donations",
   "Tithe & Offerings",
   "Miscellaneous",
+  "Fitness & Sports",
+  "Groceries",
+  "Dining Out",
+  "Fuel",
+  "Parking & Tolls",
+  "Public Transport",
+  "Vehicle Maintenance",
+  "Home Maintenance",
+  "Household Supplies",
+  "Insurance",
+  "Taxes & Fees",
+  "Childcare",
+  "Pet Care",
+  "Pharmacy",
+  "Bank Fees",
+  "Office Supplies",
 ];
 
 export const INCOME_CATEGORIES = [
@@ -128,4 +192,9 @@ export const INVESTMENT_CATEGORIES = [
   "IRA",
 ];
 
-export type ExpenseType = "expense" | "income" | "saving" | "investment";
+export type ExpenseType =
+  | "expense"
+  | "income"
+  | "saving"
+  | "saving_withdrawal"
+  | "investment";

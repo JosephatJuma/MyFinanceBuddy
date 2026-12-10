@@ -22,6 +22,7 @@ export type HomeStackParamList = {
   Dashboard: undefined;
   TransactionDetail: { id: string };
   AddTransaction: undefined;
+  MoneyLoans: undefined;
 };
 
 export type TransactionsStackParamList = {
@@ -29,6 +30,7 @@ export type TransactionsStackParamList = {
   TransactionDetail: { id: string };
   AddTransaction: undefined;
   EditTransaction: { id: string };
+  MoneyLoans: undefined;
 };
 
 export type BudgetStackParamList = {

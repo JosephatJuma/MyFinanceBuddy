@@ -11,6 +11,11 @@ import { supabase } from "../../lib/supabase";
 import { useDialog } from "../../hooks";
 import { SelectInput, DateInput, TextInput } from "../../components/forms";
 import { EXPENSE_CATEGORIES } from "../../constants/options";
+import {
+  INCOME_CATEGORIES,
+  INVESTMENT_CATEGORIES,
+  SAVING_CATEGORIES,
+} from "../../types/finance";
 import ConfirmDialog from "../../components/reusable/ConfirmDialog";
 import HomeHeader from "../../components/reusable/HomeHeader";
 import Header from "../../components/reusable/Header";
@@ -177,7 +182,8 @@ const EditTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
               options={[
                 { label: "Income", value: "income" },
                 { label: "Expense", value: "expense" },
-                { label: "Savings", value: "savings" },
+                { label: "Savings", value: "saving" },
+                { label: "Savings withdrawal", value: "saving_withdrawal" },
                 { label: "Investment", value: "investment" },
               ]}
               mode="outlined"
@@ -187,7 +193,21 @@ const EditTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
 
             <SelectInput
               label="Category"
-              options={EXPENSE_CATEGORIES}
+              options={[
+                ...EXPENSE_CATEGORIES,
+                ...INCOME_CATEGORIES.map((item) => ({
+                  label: item,
+                  value: item,
+                })),
+                ...SAVING_CATEGORIES.map((item) => ({
+                  label: item,
+                  value: item,
+                })),
+                ...INVESTMENT_CATEGORIES.map((item) => ({
+                  label: item,
+                  value: item,
+                })),
+              ]}
               mode="outlined"
               {...form.getFieldProps("category")}
               style={styles.input}

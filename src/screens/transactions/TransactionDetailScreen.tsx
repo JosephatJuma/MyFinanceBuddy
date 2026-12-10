@@ -3,9 +3,7 @@ import {
   View,
   StyleSheet,
   ScrollView,
-  Image,
   Dimensions,
-  TouchableOpacity,
 } from "react-native";
 import {
   Text,
@@ -120,6 +118,30 @@ const TransactionDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           bgColor: "rgba(244, 67, 54, 0.1)",
           sign: "-",
           label: "Expense",
+        };
+      case "saving":
+        return {
+          icon: "piggy-bank",
+          color: "#2A9D8F",
+          bgColor: "rgba(42, 157, 143, 0.1)",
+          sign: "",
+          label: "Savings",
+        };
+      case "saving_withdrawal":
+        return {
+          icon: "cash-minus",
+          color: "#E76F51",
+          bgColor: "rgba(231, 111, 81, 0.1)",
+          sign: "-",
+          label: "Savings withdrawal",
+        };
+      case "investment":
+        return {
+          icon: "trending-up",
+          color: "#5E60CE",
+          bgColor: "rgba(94, 96, 206, 0.1)",
+          sign: "",
+          label: "Investment",
         };
       default:
         return {
@@ -290,30 +312,6 @@ const TransactionDetailScreen: React.FC<Props> = ({ navigation, route }) => {
           </Card.Content>
         </Card>
 
-        {/* Receipt Card */}
-        {/* {transaction.receipt_url && (
-          <Card style={styles.card}>
-            <Card.Content>
-              <Text variant="titleMedium" style={styles.sectionTitle}>
-                Receipt
-              </Text>
-              <TouchableOpacity activeOpacity={0.8}>
-                <Image
-                  source={{ uri: transaction.receipt_url }}
-                  style={styles.receiptImage}
-                  resizeMode="cover"
-                />
-                <View style={styles.imageOverlay}>
-                  <Icon source="receipt" size={32} color="#fff" />
-                  <Text variant="bodySmall" style={styles.overlayText}>
-                    Receipt attached
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            </Card.Content>
-          </Card>
-        )} */}
-
         {/* Action Buttons */}
         <View style={styles.actionButtons}>
           <Button
@@ -431,28 +429,6 @@ const styles = StyleSheet.create({
   },
   divider: {
     marginVertical: 4,
-  },
-  receiptImage: {
-    width: "100%",
-    height: 200,
-    borderRadius: 12,
-    marginTop: 8,
-  },
-  imageOverlay: {
-    position: "absolute",
-    top: 8,
-    left: 0,
-    right: 0,
-    bottom: 0,
-    backgroundColor: "rgba(0, 0, 0, 0.3)",
-    borderRadius: 12,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  overlayText: {
-    color: "#fff",
-    marginTop: 8,
-    fontWeight: "600",
   },
   actionButtons: {
     marginHorizontal: 16,

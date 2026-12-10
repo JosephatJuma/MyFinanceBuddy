@@ -121,7 +121,7 @@ const FormHandler = ({ navigation, route }: any) => {
     minSize: draftMinSize,
   });
 
-  console.log("FORM:", form);
+`  console.log("FORM:", form);`
 
   // STEPPER
   if (steps?.length > 0) {

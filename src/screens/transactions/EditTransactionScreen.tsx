@@ -29,7 +29,7 @@ const EditTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
   const { theme } = useThemeContext();
   const { id } = route.params;
   const { user } = useAuthContext();
-  const dialog = useDialog();
+  const dialog: any = useDialog();
 
   const [transaction, setTransaction] = useState<Transaction | null>(null);
   const [loading, setLoading] = useState(true);
@@ -63,7 +63,6 @@ const EditTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
         });
       }
     } catch (error) {
-      console.error("Error loading transaction:", error);
       dialog.showError("Failed to load transaction details", "Error");
     } finally {
       setLoading(false);
@@ -125,7 +124,6 @@ const EditTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
         navigation.goBack();
       });
     } catch (error) {
-      console.error("Error updating transaction:", error);
       dialog.showError("Failed to update transaction");
     }
   });
@@ -164,7 +162,6 @@ const EditTransactionScreen: React.FC<Props> = ({ navigation, route }) => {
     );
   }
 
-  // console.log(transaction);
   return (
     <View
       style={[styles.container, { backgroundColor: theme.colors.background }]}

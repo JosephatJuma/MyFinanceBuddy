@@ -181,6 +181,10 @@ create trigger budgets_updated_at
   for each row execute procedure public.handle_updated_at();
 ```
 
+For automatic Android notification capture, also apply
+[20261210235900_add_transaction_capture_key.sql](./supabase/migrations/20261210235900_add_transaction_capture_key.sql).
+The unique key makes retries safe if the app loses connectivity while syncing.
+
 ## Step 5: Configure Authentication Settings
 
 1. Go to **Authentication** > **Settings** in your Supabase dashboard
@@ -312,9 +316,16 @@ and iOS, users can paste a transaction message, review the parsed fields, and
 save the transaction. Message bodies are not saved to Supabase; only the
 transaction fields the user reviews and submits are stored.
 
-Receipt OCR uses a native module, so rebuild the native app after installing
-dependencies (run `npx pod-install` before an iOS build). It is not available in
-Expo Go.
+Receipt OCR and Android notification capture use native modules, so rebuild
+the native app after installing dependencies (run `npx pod-install` before an
+iOS build). They are not available in Expo Go.
+
+Automatic transaction capture is Android-only and requires users to enable
+Notification Access in Android Settings. It filters notifications to the
+device's default SMS app and MoMo app, parses matching transaction alerts on
+device, and saves parsed transaction fields automatically. Raw notification
+text is not stored. If the app is offline or stopped, parsed transactions are
+queued in private app storage and synced when the app is opened again.
 
 ## Security Best Practices
 

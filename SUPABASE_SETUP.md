@@ -307,17 +307,14 @@ Create the loan ledger by pasting the contents of
 into the Supabase SQL Editor once (or apply it with your configured Supabase
 CLI).
 
-Receipt text recognition runs on-device. SMS import is available on Android
-only, requires the user to grant SMS read permission, and asks the user to pick
-and review a matching message before saving. iOS users can paste a transaction
-message instead. Google Play restricts SMS permissions to eligible app uses;
-review its SMS and Call Log permissions policy before distributing through
-Google Play. Message bodies are not saved to Supabase; only the transaction
-fields the user reviews and submits are stored.
+Receipt text recognition runs on-device. SMS inboxes are not read. On Android
+and iOS, users can paste a transaction message, review the parsed fields, and
+save the transaction. Message bodies are not saved to Supabase; only the
+transaction fields the user reviews and submits are stored.
 
-The OCR and SMS features use native modules, so rebuild the native app after
-installing dependencies (run `npx pod-install` before an iOS build). They are
-not available in Expo Go.
+Receipt OCR uses a native module, so rebuild the native app after installing
+dependencies (run `npx pod-install` before an iOS build). It is not available in
+Expo Go.
 
 ## Security Best Practices
 

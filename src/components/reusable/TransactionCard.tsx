@@ -12,7 +12,7 @@ interface TransactionCardProps {
   onDelete?: () => void;
 }
 
-const getTransactionConfig = (type: "income" | "expense") => {
+const getTransactionConfig = (type: Transaction["type"]) => {
   switch (type) {
     case "income":
       return {
@@ -28,6 +28,27 @@ const getTransactionConfig = (type: "income" | "expense") => {
         bgColor: "rgba(244, 67, 54, 0.1)",
         sign: "-",
       };
+    case "saving":
+      return {
+        icon: "piggy-bank",
+        color: "#2A9D8F",
+        bgColor: "rgba(42, 157, 143, 0.1)",
+        sign: "",
+      };
+    case "saving_withdrawal":
+      return {
+        icon: "cash-minus",
+        color: "#E76F51",
+        bgColor: "rgba(231, 111, 81, 0.1)",
+        sign: "-",
+      };
+    case "investment":
+      return {
+        icon: "trending-up",
+        color: "#5E60CE",
+        bgColor: "rgba(94, 96, 206, 0.1)",
+        sign: "",
+      };
     default:
       return {
         icon: "cash",
@@ -36,6 +57,17 @@ const getTransactionConfig = (type: "income" | "expense") => {
         sign: "",
       };
   }
+};
+
+const getTypeLabel = (type: Transaction["type"]) => {
+  const labels: Record<Transaction["type"], string> = {
+    income: "Income",
+    expense: "Expense",
+    saving: "Savings",
+    saving_withdrawal: "Savings withdrawal",
+    investment: "Investment",
+  };
+  return labels[type];
 };
 
 const TransactionCard: React.FC<TransactionCardProps> = ({
@@ -123,7 +155,7 @@ const TransactionCard: React.FC<TransactionCardProps> = ({
                     variant="labelSmall"
                     style={[styles.typeText, { color: config.color }]}
                   >
-                    {transaction.type.toUpperCase()}
+                    {getTypeLabel(transaction.type)}
                   </Text>
                 </View>
               </View>

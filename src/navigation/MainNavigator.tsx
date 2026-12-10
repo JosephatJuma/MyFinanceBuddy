@@ -14,6 +14,7 @@ import AboutScreen from "../screens/settings/AboutScreen";
 import SecurityScreen from "../screens/settings/SecurityScreen";
 import PreferencesScreen from "../screens/settings/PreferencesScreen";
 import ProfileScreen from "../screens/settings/ProfileScreen";
+import MoneyLoansScreen from "../screens/transactions/MoneyLoansScreen";
 
 const Stack = createNativeStackNavigator();
 const MainNavigator = () => {
@@ -57,6 +58,11 @@ const MainNavigator = () => {
         name="EditTransaction"
         component={EditTransactionScreen}
         options={{ title: "Edit Transaction" }}
+      />
+      <Stack.Screen
+        name="MoneyLoans"
+        component={MoneyLoansScreen}
+        options={{ title: "Lent & Borrowed" }}
       />
 
       {/* Seetings Navigations */}

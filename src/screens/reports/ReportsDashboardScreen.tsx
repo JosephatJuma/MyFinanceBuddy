@@ -292,6 +292,10 @@ const ReportsDashboardScreen: React.FC<Props> = () => {
         transactions
           ?.filter((t) => t.type === "saving")
           .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0) || 0;
+      const savingsWithdrawn =
+        transactions
+          ?.filter((t) => t.type === "saving_withdrawal")
+          .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0) || 0;
       const investments =
         transactions
           ?.filter((t) => t.type === "investment")
@@ -303,7 +307,7 @@ const ReportsDashboardScreen: React.FC<Props> = () => {
         }),
         income,
         expenses,
-        savings,
+        savings: savings - savingsWithdrawn,
         investments,
       });
     }
@@ -373,6 +377,9 @@ const ReportsDashboardScreen: React.FC<Props> = () => {
       const income = transactions.filter((t) => t.type === "income");
       const expenses = transactions.filter((t) => t.type === "expense");
       const savings = transactions.filter((t) => t.type === "saving");
+      const savingsWithdrawals = transactions.filter(
+        (t) => t.type === "saving_withdrawal"
+      );
       const investments = transactions.filter((t) => t.type === "investment");
 
       const totalIncome = income.reduce(
@@ -383,10 +390,15 @@ const ReportsDashboardScreen: React.FC<Props> = () => {
         (sum, t) => sum + parseFloat(t.amount.toString()),
         0
       );
-      const totalSavings = savings.reduce(
+      const savingsDeposited = savings.reduce(
         (sum, t) => sum + parseFloat(t.amount.toString()),
         0
       );
+      const totalSavingsWithdrawn = savingsWithdrawals.reduce(
+        (sum, t) => sum + parseFloat(t.amount.toString()),
+        0
+      );
+      const totalSavings = savingsDeposited - totalSavingsWithdrawn;
       const totalInvestments = investments.reduce(
         (sum, t) => sum + parseFloat(t.amount.toString()),
         0
@@ -404,6 +416,7 @@ const ReportsDashboardScreen: React.FC<Props> = () => {
       csvContent += `Total Income,${totalIncome.toFixed(2)}\n`;
       csvContent += `Total Expenses,${totalExpenses.toFixed(2)}\n`;
       csvContent += `Total Savings,${totalSavings.toFixed(2)}\n`;
+      csvContent += `Savings Withdrawn,${totalSavingsWithdrawn.toFixed(2)}\n`;
       csvContent += `Total Investments,${totalInvestments.toFixed(2)}\n`;
       csvContent += `Net Balance,${(totalIncome - totalExpenses).toFixed(2)}\n`;
       csvContent += "\n\n";
@@ -447,6 +460,21 @@ const ReportsDashboardScreen: React.FC<Props> = () => {
           ).toFixed(2)}\n`;
         });
         csvContent += `,,Total Savings:,${totalSavings.toFixed(2)}\n`;
+        csvContent += "\n\n";
+      }
+
+      if (savingsWithdrawals.length > 0) {
+        csvContent += "SAVINGS WITHDRAWALS\n";
+        csvContent += "Date,Category,Description,Amount (UGX)\n";
+        savingsWithdrawals.forEach((t) => {
+          const desc = (t.description || "").replace(/,/g, ";");
+          csvContent += `${t.date},${t.category},${desc},${parseFloat(
+            t.amount.toString()
+          ).toFixed(2)}\n`;
+        });
+        csvContent += `,,Total Withdrawn:,${totalSavingsWithdrawn.toFixed(
+          2
+        )}\n`;
         csvContent += "\n\n";
       }
 

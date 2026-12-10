@@ -44,6 +44,10 @@
       <key>NSAllowsLocalNetworking</key>
       <true/>
     </dict>
+    <key>NSCameraUsageDescription</key>
+    <string>Take a photo of a receipt to attach it to an expense.</string>
+    <key>NSPhotoLibraryUsageDescription</key>
+    <string>Select a receipt image to attach it to an expense.</string>
     <key>RCTNewArchEnabled</key>
     <true/>
     <key>UILaunchStoryboardName</key>

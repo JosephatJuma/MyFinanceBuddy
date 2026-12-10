@@ -79,7 +79,9 @@ create table transactions (
   id uuid default gen_random_uuid() primary key,
   user_id uuid references auth.users on delete cascade not null,
   amount decimal(10, 2) not null,
-  type text not null check (type in ('income', 'expense')),
+  type text not null check (
+    type in ('income', 'expense', 'saving', 'saving_withdrawal', 'investment')
+  ),
   category text not null,
   description text,
   date timestamp with time zone not null,
@@ -285,6 +287,37 @@ This means:
 - No user can see another user's transactions
 - No user can modify another user's budgets
 - All data access is automatically filtered by user ID
+
+## Expense capture, savings withdrawals, and personal loans
+
+Receipt images are processed locally and are not uploaded or stored. For an
+existing transactions table, ensure its type check includes savings withdrawals:
+
+```sql
+alter table public.transactions
+  drop constraint if exists transactions_type_check;
+
+alter table public.transactions
+  add constraint transactions_type_check
+  check (type in ('income', 'expense', 'saving', 'saving_withdrawal', 'investment'));
+```
+
+Create the loan ledger by pasting the contents of
+[20261210124300_create_money_loans.sql](./supabase/migrations/20261210124300_create_money_loans.sql)
+into the Supabase SQL Editor once (or apply it with your configured Supabase
+CLI).
+
+Receipt text recognition runs on-device. SMS import is available on Android
+only, requires the user to grant SMS read permission, and asks the user to pick
+and review a matching message before saving. iOS users can paste a transaction
+message instead. Google Play restricts SMS permissions to eligible app uses;
+review its SMS and Call Log permissions policy before distributing through
+Google Play. Message bodies are not saved to Supabase; only the transaction
+fields the user reviews and submits are stored.
+
+The OCR and SMS features use native modules, so rebuild the native app after
+installing dependencies (run `npx pod-install` before an iOS build). They are
+not available in Expo Go.
 
 ## Security Best Practices
 

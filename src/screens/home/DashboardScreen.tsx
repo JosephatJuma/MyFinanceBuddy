@@ -25,6 +25,7 @@ interface DashboardStats {
   totalIncome: number;
   totalExpenses: number;
   totalSavings: number;
+  totalSavingsWithdrawn: number;
   totalInvestments: number;
   netBalance: number;
   monthlyIncome: number;
@@ -38,6 +39,7 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
     totalIncome: 0,
     totalExpenses: 0,
     totalSavings: 0,
+    totalSavingsWithdrawn: 0,
     totalInvestments: 0,
     netBalance: 0,
     monthlyIncome: 0,
@@ -113,6 +115,9 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
         const savings = transactions
           .filter((t) => t.type === "saving")
           .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
+        const savingsWithdrawn = transactions
+          .filter((t) => t.type === "saving_withdrawal")
+          .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
         const investments = transactions
           .filter((t) => t.type === "investment")
           .reduce((sum, t) => sum + parseFloat(t.amount.toString()), 0);
@@ -123,7 +128,8 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
         setStats({
           totalIncome: income,
           totalExpenses: expenses,
-          totalSavings: savings,
+          totalSavings: savings - savingsWithdrawn,
+          totalSavingsWithdrawn: savingsWithdrawn,
           totalInvestments: investments,
           netBalance,
           monthlyIncome,
@@ -132,7 +138,7 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
         generateInsights(
           income,
           expenses,
-          savings,
+          savings - savingsWithdrawn,
           monthlyIncome,
           lastWeekExpenses?.reduce(
             (sum, t) => sum + parseFloat(t.amount.toString()),
@@ -349,6 +355,14 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
           <Text variant="titleLarge" style={styles.sectionTitle}>
             Financial Overview
           </Text>
+          <Button
+            mode="outlined"
+            icon="hand-coin"
+            onPress={() => navigation.navigate("MoneyLoans")}
+            style={styles.loansButton}
+          >
+            Lent & borrowed
+          </Button>
 
           <View style={styles.statsGrid}>
             {/* Row 1 */}
@@ -428,7 +442,7 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                       <Icon source="piggy-bank" size={24} color="#3b82f6" />
                     </View>
                     <Text variant="labelLarge" style={styles.statLabel}>
-                      Savings
+                      Net savings
                     </Text>
                   </View>
                   <Text
@@ -438,6 +452,9 @@ const DashboardScreen: React.FC<Props> = ({ navigation }) => {
                     adjustsFontSizeToFit
                   >
                     {formatCurrency(stats?.totalSavings)}
+                  </Text>
+                  <Text variant="bodySmall" style={styles.savingsWithdrawn}>
+                    Withdrawn: {formatCurrency(stats?.totalSavingsWithdrawn)}
                   </Text>
                 </Card.Content>
               </Card>
@@ -764,6 +781,14 @@ const styles = StyleSheet.create({
   statValue: {
     fontWeight: "700",
     marginTop: 4,
+  },
+  savingsWithdrawn: {
+    opacity: 0.65,
+    marginTop: 4,
+  },
+  loansButton: {
+    alignSelf: "flex-start",
+    marginBottom: 12,
   },
   transactionsSection: {
     marginBottom: 80,

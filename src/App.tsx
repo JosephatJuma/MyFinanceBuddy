@@ -21,6 +21,9 @@ import { FinanceProvider } from "./contexts/FinanceContext";
 function AppContent() {
   const { paperTheme, isDark } = useThemeContext();
 
+  const map: Map<string, string> = new Map();
+  const set: Set<string> = new Set();
+
   return (
     <>
       <StatusBar style={isDark ? "light" : "dark"} />

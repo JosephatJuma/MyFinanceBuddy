@@ -23,7 +23,7 @@ const ExampleComponent = () => {
   // ============================================
   const { value: savedData, setValue: setSavedData } = useStorage(
     "myData",
-    null
+    null,
   );
 
   // ============================================
@@ -77,18 +77,18 @@ const ExampleComponent = () => {
   // ============================================
   // 5. Form Submission Handler
   // ============================================
-  const handleSubmit = form.handleSubmit(async (values) => {
+  const handleSubmit = form.handleSubmit(async (values: any) => {
     try {
       // Save to storage
       await setSavedData(values);
 
       // You can also call APIs here
-      console.log("Form submitted:", values);
+      // console.log("Form submitted:", values);
 
       // Reset form after successful submission
       form.reset();
     } catch (error) {
-      console.error("Submission error:", error);
+      // console.error("Submission error:", error);
       form.setFieldError("email", "Something went wrong");
     }
   });

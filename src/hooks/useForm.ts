@@ -112,7 +112,7 @@ export const useForm = <T extends FormValues>(config: FormConfig) => {
 
       return null;
     },
-    [config]
+    [config],
   );
 
   const setValue = useCallback(
@@ -125,7 +125,7 @@ export const useForm = <T extends FormValues>(config: FormConfig) => {
         setErrors((prev) => ({ ...prev, [name]: error }));
       }
     },
-    [touched, validateField]
+    [touched, validateField],
   );
 
   const setFieldTouched = useCallback(
@@ -137,7 +137,7 @@ export const useForm = <T extends FormValues>(config: FormConfig) => {
         setErrors((prev) => ({ ...prev, [name]: error }));
       }
     },
-    [values, validateField]
+    [values, validateField],
   );
 
   const validateAll = useCallback((): boolean => {
@@ -182,7 +182,7 @@ export const useForm = <T extends FormValues>(config: FormConfig) => {
         }
       };
     },
-    [config, values, validateAll]
+    [config, values, validateAll],
   );
 
   const reset = useCallback(() => {
@@ -208,14 +208,12 @@ export const useForm = <T extends FormValues>(config: FormConfig) => {
       error: touched[name] && !!errors[name],
       helperText: touched[name] ? errors[name] : undefined,
     }),
-    [values, errors, touched, setValue, setFieldTouched]
+    [values, errors, touched, setValue, setFieldTouched],
   );
 
   const isValid = useCallback(() => {
     return Object.values(errors).every((error) => !error);
   }, [errors]);
-
-  console.log(values);
 
   return {
     values,

@@ -2,7 +2,7 @@
   "expo": {
     "name": "MyFinanceBuddy",
     "slug": "MyFinanceBuddy",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
@@ -26,6 +26,12 @@
       "bundleIdentifier": "com.josephat.MyFinanceBuddy"
     },
     "android": {
+      "blockedPermissions": [
+        "android.permission.READ_SMS",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "backgroundColor": "#ffffff"

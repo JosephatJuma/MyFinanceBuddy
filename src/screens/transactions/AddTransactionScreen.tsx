@@ -1,8 +1,6 @@
 import React, { useState } from "react";
 import {
   Alert,
-  PermissionsAndroid,
-  Platform,
   ScrollView,
   StyleSheet,
   View,
@@ -17,7 +15,6 @@ import {
 import { NativeStackScreenProps } from "@react-navigation/native-stack";
 import * as ImagePicker from "expo-image-picker";
 import TextRecognition from "@react-native-ml-kit/text-recognition";
-import SmsAndroid from "react-native-get-sms-android";
 import { TransactionsStackParamList } from "../../navigation/types";
 import { useThemeContext } from "../../contexts/ThemeContext";
 import { useAuthContext } from "../../contexts/AuthContext";
@@ -44,16 +41,6 @@ type Props = NativeStackScreenProps<
   "AddTransaction"
 >;
 
-interface SmsCandidate {
-  id: string;
-  address: string;
-  date: number;
-  body: string;
-  amount: number;
-  type: "income" | "expense";
-  description: string;
-}
-
 const CATEGORIES = {
   expense: EXPENSE_CATEGORIES,
   income: INCOME_CATEGORIES,
@@ -79,11 +66,9 @@ const AddTransactionScreen: React.FC<Props> = ({ navigation }) => {
   const [description, setDescription] = useState("");
   const [date, setDate] = useState(new Date().toISOString().split("T")[0]);
   const [smsText, setSmsText] = useState("");
-  const [smsCandidates, setSmsCandidates] = useState<SmsCandidate[]>([]);
   const [loading, setLoading] = useState(false);
   const [readingReceipt, setReadingReceipt] = useState(false);
   const [receiptScanMessage, setReceiptScanMessage] = useState("");
-  const [loadingSms, setLoadingSms] = useState(false);
   const [error, setError] = useState("");
 
   const changeType = (newType: ExpenseType) => {
@@ -162,93 +147,6 @@ const AddTransactionScreen: React.FC<Props> = ({ navigation }) => {
     } else {
       setError("");
     }
-  };
-
-  const handleReadSmsInbox = async () => {
-    if (Platform.OS !== "android") {
-      Alert.alert(
-        "SMS inbox unavailable",
-        "iOS does not allow apps to read your SMS inbox. Paste a transaction message above instead."
-      );
-      return;
-    }
-
-    setLoadingSms(true);
-    setError("");
-    try {
-      const permission = await PermissionsAndroid.request(
-        PermissionsAndroid.PERMISSIONS.READ_SMS,
-        {
-          title: "Allow transaction SMS import",
-          message:
-            "MyFinanceBuddy will scan recent SMS on this device for transaction-like messages. Matching messages stay on this device until you choose one; nothing is imported automatically.",
-          buttonPositive: "Allow",
-          buttonNegative: "Not now",
-        }
-      );
-      if (permission !== PermissionsAndroid.RESULTS.GRANTED) {
-        setError("SMS permission was not granted.");
-        return;
-      }
-
-      await new Promise<void>((resolve, reject) => {
-        SmsAndroid.list(
-          JSON.stringify({ box: "inbox", indexFrom: 0, maxCount: 100 }),
-          (readError) => reject(new Error(readError)),
-          (_count, result) => {
-            try {
-              const messages: {
-                _id: number;
-                address: string;
-                date: number;
-                body: string;
-              }[] = JSON.parse(result);
-              const candidates = messages.flatMap((message) => {
-                const parsed = parseTransactionMessage(message.body);
-                return parsed.amount !== null && parsed.type
-                  ? [
-                      {
-                        id: String(message._id),
-                        address: message.address,
-                        date: message.date,
-                        body: message.body,
-                        amount: parsed.amount,
-                        type: parsed.type,
-                        description: parsed.description,
-                      },
-                    ]
-                  : [];
-              });
-              setSmsCandidates(candidates);
-              if (!candidates.length) {
-                setError(
-                  "No recent messages looked like transactions. You can paste a message above."
-                );
-              }
-              resolve();
-            } catch (parseError) {
-              reject(parseError);
-            }
-          }
-        );
-      });
-    } catch (smsError) {
-      console.error("SMS inbox import failed:", smsError);
-      setError("Unable to read SMS messages on this device.");
-    } finally {
-      setLoadingSms(false);
-    }
-  };
-
-  const useSmsCandidate = (candidate: SmsCandidate) => {
-    setAmount(String(candidate.amount));
-    changeType(candidate.type);
-    setDate(new Date(candidate.date).toISOString().split("T")[0]);
-    setSmsText(candidate.body);
-    if (candidate.description && !description.trim()) {
-      setDescription(candidate.description);
-    }
-    setError("");
   };
 
   const handleSubmit = async () => {
@@ -435,45 +333,11 @@ const AddTransactionScreen: React.FC<Props> = ({ navigation }) => {
                   icon="text-search"
                   onPress={() => parseMessage(smsText)}
                   disabled={!smsText.trim() || loading}
-                  style={styles.flexButton}
+                  style={styles.parseButton}
                 >
                   Parse message
                 </Button>
-                {Platform.OS === "android" && (
-                  <Button
-                    mode="outlined"
-                    icon="message-text"
-                    onPress={handleReadSmsInbox}
-                    loading={loadingSms}
-                    disabled={loadingSms || loading}
-                    style={styles.flexButton}
-                  >
-                    Read recent SMS
-                  </Button>
-                )}
               </View>
-              {smsCandidates.map((candidate) => (
-                <Card key={candidate.id} style={styles.candidateCard}>
-                  <Card.Content>
-                    <Text variant="labelMedium">
-                      {candidate.address || "SMS"} ·{" "}
-                      {new Date(candidate.date).toLocaleDateString()}
-                    </Text>
-                    <Text variant="bodySmall" numberOfLines={2}>
-                      {candidate.body}
-                    </Text>
-                    <Button
-                      compact
-                      mode="contained-tonal"
-                      onPress={() => useSmsCandidate(candidate)}
-                      style={styles.candidateButton}
-                    >
-                      Use {candidate.type} · UGX{" "}
-                      {candidate.amount.toLocaleString()}
-                    </Button>
-                  </Card.Content>
-                </Card>
-              ))}
             </View>
 
             {error ? (
@@ -529,8 +393,7 @@ const styles = StyleSheet.create({
     gap: 8,
     marginTop: 12,
   },
-  candidateCard: { marginTop: 8 },
-  candidateButton: { alignSelf: "flex-start", marginTop: 4 },
+  parseButton: { alignSelf: "flex-start" },
   error: { color: "#b3261e", marginTop: 16 },
 });
 

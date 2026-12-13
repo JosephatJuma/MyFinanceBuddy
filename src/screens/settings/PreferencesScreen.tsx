@@ -1,12 +1,5 @@
-import React, { useEffect, useState } from "react";
-import {
-  Alert,
-  AppState,
-  Platform,
-  View,
-  StyleSheet,
-  ScrollView,
-} from "react-native";
+import React from "react";
+import { View, StyleSheet, ScrollView } from "react-native";
 import {
   Button,
   Text,
@@ -23,7 +16,6 @@ import { SettingsStackParamList } from "../../navigation/types";
 import { useThemeContext } from "../../contexts/ThemeContext";
 import { ColorPalette } from "../../hooks/useTheme";
 import Header from "../../components/reusable/Header";
-import { transactionNotificationBridge } from "../../native/transactionNotifications";
 
 type Props = NativeStackScreenProps<SettingsStackParamList, "Preferences">;
 
@@ -37,66 +29,6 @@ const PreferencesScreen: React.FC<Props> = () => {
     getAllPalettes,
   } = useThemeContext();
   const palettes = getAllPalettes();
-  const [notificationAccess, setNotificationAccess] = useState<boolean | null>(
-    null
-  );
-
-  useEffect(() => {
-    const bridge = transactionNotificationBridge;
-    if (!bridge) return;
-    let active = true;
-
-    const refreshNotificationAccess = async () => {
-      try {
-        const enabled = await bridge.hasNotificationAccess();
-        if (active) setNotificationAccess(enabled);
-      } catch (error) {
-        console.error("Could not check notification access:", error);
-        if (active) {
-          setNotificationAccess(false);
-          Alert.alert(
-            "Could not check notification access",
-            "Open Android notification settings to check whether access is enabled."
-          );
-        }
-      }
-    };
-
-    void refreshNotificationAccess();
-    const subscription = AppState.addEventListener("change", (state) => {
-      if (state === "active") void refreshNotificationAccess();
-    });
-
-    return () => {
-      active = false;
-      subscription.remove();
-    };
-  }, []);
-
-  const explainAndOpenNotificationSettings = () => {
-    const bridge = transactionNotificationBridge;
-    if (!bridge) return;
-
-    Alert.alert(
-      "Automatic transaction capture",
-      "Android grants notification access across apps. MyFinanceBuddy checks the source first and only reads notification text from your MoMo app and default SMS app. It parses transaction-like alerts on this device and saves recognized transactions automatically. Original notification text is not stored or sent; notifications from other apps are discarded.",
-      [
-        { text: "Cancel", style: "cancel" },
-        {
-          text: "Continue",
-          onPress: () => {
-            void bridge.openNotificationSettings().catch((error) => {
-              console.error("Could not open notification settings:", error);
-              Alert.alert(
-                "Could not open settings",
-                "Open Android Settings and enable notification access for MyFinanceBuddy."
-              );
-            });
-          },
-        },
-      ]
-    );
-  };
 
   return (
     <ScrollView
@@ -104,53 +36,6 @@ const PreferencesScreen: React.FC<Props> = () => {
       contentContainerStyle={styles.scrollContent}
     >
       <Header title="Preferences" />
-      <Card style={styles.card}>
-        <Card.Content>
-          <View style={styles.sectionHeader}>
-            <Icon
-              source="bell-outline"
-              size={24}
-              color={theme.colors.primary}
-            />
-            <Text variant="titleLarge" style={styles.sectionTitle}>
-              Automatic transaction capture
-            </Text>
-          </View>
-          {Platform.OS === "android" ? (
-            <>
-              <Text variant="bodyMedium" style={styles.sectionDescription}>
-                Capture transaction alerts from your MoMo app and default SMS
-                app. Parsed transactions are saved automatically. If the app is
-                offline or stopped, queued transactions sync when it is open
-                again.
-              </Text>
-              <Text variant="bodySmall" style={styles.sectionDescription}>
-                {!transactionNotificationBridge
-                  ? "Install a native Android build to enable this feature."
-                  : notificationAccess === null
-                  ? "Checking Android notification access…"
-                  : notificationAccess
-                  ? "Notification access is enabled."
-                  : "Notification access is not enabled."}
-              </Text>
-              <Button
-                mode="outlined"
-                onPress={explainAndOpenNotificationSettings}
-                disabled={!transactionNotificationBridge}
-              >
-                {notificationAccess
-                  ? "Manage notification access"
-                  : "Enable notification access"}
-              </Button>
-            </>
-          ) : (
-            <Text variant="bodyMedium" style={styles.sectionDescription}>
-              Automatic notification capture is available on Android only.
-            </Text>
-          )}
-        </Card.Content>
-      </Card>
-
       {/* Header Section */}
       <View style={styles.header}>
         <Icon source="palette" size={40} color={theme.colors.primary} />

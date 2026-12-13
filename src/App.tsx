@@ -17,7 +17,6 @@ import { ThemeProvider, useThemeContext } from "./contexts/ThemeContext";
 // Import navigation
 import { RootNavigator } from "./navigation";
 import { FinanceProvider } from "./contexts/FinanceContext";
-import NotificationTransactionSync from "./components/reusable/NotificationTransactionSync";
 
 function AppContent() {
   const { paperTheme, isDark } = useThemeContext();
@@ -29,7 +28,6 @@ function AppContent() {
     <>
       <StatusBar style={isDark ? "light" : "dark"} />
       <PaperProvider theme={paperTheme}>
-        <NotificationTransactionSync />
         <RootNavigator />
       </PaperProvider>
     </>
